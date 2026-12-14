@@ -5,32 +5,20 @@ import 'package:http/http.dart' as http;
 import '../models/transaction.dart';
 import '../repositories/transaction_repository.dart';
 
-/// Phase 3 API connector — v3.8 TEST BUILD ONLY.
+/// Phase 3 API connector — hosted backend.
 ///
-/// This is NOT the Phase 2 demo build (v3.7). v3.7 stays safe
-/// on the user's phone. This build talks to the friend's
-/// Django backend (delivered 2026-10-27) instead of mock data.
+/// This app talks to the UniBudget Django backend hosted
+/// on Render. No PC running Django and no home Wi-Fi
+/// needed — it works from anywhere.
 ///
-/// BEFORE RUNNING ON A REAL PHONE, CHANGE THIS ONE LINE:
-///   1. On the PC running Django, run `ipconfig` and find
-///      the IPv4 Address, e.g. 192.168.0.105
-///   2. Put that address here, e.g.
-///      'http://192.168.0.105:8000'
-///   3. On the PC, run Django with
-///      `python manage.py runserver 0.0.0.0:8000`
-///      (plain `runserver` only listens on 127.0.0.1, which
-///      a phone cannot reach)
-///   4. In the backend's settings.py, add that same IP to
-///      ALLOWED_HOSTS, e.g.
-///      ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.0.105']
-///      then restart Django.
-///   5. Connect the phone directly to home Wi-Fi for this
-///      test (the Meizu is normally on the Flip hotspot
-///      subnet, which may not reach the PC's LAN IP).
+///   Live backend: https://unibudget-backend-2.onrender.com
 ///
-/// Emulator instead of a real phone? Use
-/// 'http://10.0.2.2:8000' — on an emulator, 127.0.0.1
-/// means the emulator itself, not the PC.
+/// Local Django instead? Change apiBaseUrl below to your
+/// PC's LAN IP, e.g. 'http://192.168.0.103:8000', run
+/// Django with `python manage.py runserver 0.0.0.0:8000`,
+/// add that IP to ALLOWED_HOSTS in settings.py, and
+/// connect the phone to home Wi-Fi directly.
+/// Emulator + local Django: 'http://10.0.2.2:8000'.
 ///
 /// Backend contract (friend's Django, verified 2026-10-27):
 ///   POST /register/  {name, email, password} -> {access, refresh, user}
