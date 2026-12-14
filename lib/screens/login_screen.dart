@@ -90,8 +90,9 @@ class _LoginScreenState extends State<LoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Could not reach the backend. Is Django running '
-            'on your PC, and is the LAN IP in api_service.dart correct?',
+            'Could not reach the live backend. Check your '
+            'internet, wait a minute for the server to wake '
+            'up, and try again.',
           ),
         ),
       );

@@ -120,7 +120,7 @@ class ApiService {
       }
     } catch (_) {}
     return 'Server error (${response.statusCode}). '
-        'Is Django running, and is the LAN IP in api_service.dart correct?';
+        'Please try again in a minute.';
   }
 
   /// Login. Returns the display name for the Home greeting.
@@ -128,11 +128,13 @@ class ApiService {
     required String email,
     required String password,
   }) async {
-    final response = await http.post(
-      Uri.parse('$apiBaseUrl/login/'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({'email': email.trim(), 'password': password}),
-    );
+    final response = await http
+        .post(
+          Uri.parse('$apiBaseUrl/login/'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'email': email.trim(), 'password': password}),
+        )
+        .timeout(const Duration(seconds: 90));
     if (response.statusCode != 200) {
       throw ApiException(_errorMessage(response));
     }
@@ -153,15 +155,17 @@ class ApiService {
     required String email,
     required String password,
   }) async {
-    final response = await http.post(
-      Uri.parse('$apiBaseUrl/register/'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'name': name.trim(),
-        'email': email.trim(),
-        'password': password,
-      }),
-    );
+    final response = await http
+        .post(
+          Uri.parse('$apiBaseUrl/register/'),
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'name': name.trim(),
+            'email': email.trim(),
+            'password': password,
+          }),
+        )
+        .timeout(const Duration(seconds: 90));
     if (response.statusCode != 201) {
       throw ApiException(_errorMessage(response));
     }
